@@ -1,0 +1,31 @@
+<div class="card max-w-800 mx-auto fade-in">
+    <div class="card-header">
+        <div class="card-title">Register New Patient</div>
+    </div>
+    <div class="card-body">
+        <form method="post">
+            {% csrf_token %}
+            
+            <div class="text-base font-semibold mb-4">Personal Information</div>
+            <div class="grid grid-cols-2 gap-6">
+                {% for field in form %}
+                <div class="form-group">
+                    <label class="form-label">{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.errors %}
+                        <div class="text-red text-xs mt-1">{{ field.errors.0 }}</div>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+
+            <div class="mt-6 d-flex justify-end gap-3">
+                <a href="{% url 'patient_list' %}" class="btn btn-ghost" hx-get="{% url 'patient_list' %}" hx-target="#main-content" hx-push-url="true">Cancel</a>
+                <button type="submit" class="btn btn-primary">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                    Save Patient
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

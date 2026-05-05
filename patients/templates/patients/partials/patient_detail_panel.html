@@ -1,0 +1,174 @@
+{% load pms_tags %}
+<div class="modal-overlay" id="patient-modal" onclick="closePanel()">
+  <div class="modal-panel" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <div class="avatar avatar-lg avatar-accent">
+        {{ patient.full_name|first_chars }}
+      </div>
+      <div class="flex-1">
+        <div class="text-xl font-semibold mb-1">{{ patient.full_name }}</div>
+        <div class="d-flex gap-2 flex-wrap">
+            <span class="badge badge-blue">{{ patient.clinic.name }}</span>
+            {% status_badge patient.status %}
+            <span class="badge badge-muted">{{ patient.gender }}</span>
+            <span class="badge badge-muted">DOB: {{ patient.dob }}</span>
+        </div>
+      </div>
+      <button onclick="closePanel()" class="btn btn-ghost p-1" style="width: 32px; height: 32px;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--text2)" stroke-width="2" style="width: 16px; height: 16px;"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <div class="modal-tabs">
+      <div class="modal-tab active" onclick="switchTab(this,'overview')">Overview</div>
+      <div class="modal-tab" onclick="switchTab(this,'history')">Medical History</div>
+      <div class="modal-tab" onclick="switchTab(this,'allergies')">Allergy Tests</div>
+      <div class="modal-tab" onclick="switchTab(this,'protocols')">Protocols</div>
+      <div class="modal-tab" onclick="switchTab(this,'visits')">Visit Log</div>
+    </div>
+
+    <div class="modal-body">
+        <!-- OVERVIEW -->
+        <div id="tab-overview" class="modal-tab-content active">
+            <div class="grid grid-cols-2 gap-6">
+                <div class="py-3 border-bottom">
+                    <div class="form-label mb-1">Primary Condition</div>
+                    <div class="text-base">{{ patient.condition }}</div>
+                </div>
+                <div class="py-3 border-bottom">
+                    <div class="form-label mb-1">Insurance ID</div>
+                    <div class="text-base">{{ patient.insurance_id }}</div>
+                </div>
+                <div class="py-3 border-bottom">
+                    <div class="form-label mb-1">Phone</div>
+                    <div class="text-base">{{ patient.phone }}</div>
+                </div>
+                <div class="py-3 border-bottom">
+                    <div class="form-label mb-1">Email</div>
+                    <div class="text-base">{{ patient.email }}</div>
+                </div>
+            </div>
+            
+            <div class="text-base font-semibold mb-3 mt-6">Active Protocols</div>
+            {% for protocol in patient.protocols.all %}
+            <div class="card p-4 mb-3">
+                <div class="d-flex justify-between align-items-start mb-2">
+                    <div class="text-base font-semibold">{{ protocol.name }}</div>
+                    <div class="text-sm text-secondary">Started: {{ protocol.start_date }}</div>
+                </div>
+                <div class="progress-bar mt-2">
+                    <div class="progress-fill progress-fill-green" style="width: {{ protocol.progress_percentage }}%;"></div>
+                </div>
+                <div class="text-xs text-muted mt-1">Step {{ protocol.current_step|add:1 }} of {{ protocol.steps|length }}</div>
+            </div>
+            {% empty %}
+            <div class="p-5 text-center text-muted rounded-lg" style="border: 1px dashed var(--border);">No active protocols</div>
+            {% endfor %}
+        </div>
+
+        <!-- HISTORY -->
+        <div id="tab-history" class="modal-tab-content">
+            <div class="text-base font-semibold mb-3">Diagnosed Conditions</div>
+            <div class="d-flex flex-wrap gap-2 mb-6">
+                {% for condition in patient.medical_history.conditions %}
+                <span class="badge badge-muted text-base px-3 py-1">{{ condition }}</span>
+                {% endfor %}
+            </div>
+            
+            <div class="text-base font-semibold mb-3">Current Medications</div>
+            <div class="d-flex flex-column gap-2">
+                {% for med in patient.medical_history.medications %}
+                <div class="p-3 bg-surface2 rounded-lg text-base">{{ med }}</div>
+                {% endfor %}
+            </div>
+
+            <div class="mt-6">
+                <div class="form-label mb-1">Surgical History</div>
+                <div class="text-base mb-4">{{ patient.medical_history.surgeries|default:"None reported" }}</div>
+                
+                <div class="form-label mb-1">Family History</div>
+                <div class="text-base">{{ patient.medical_history.family_history|default:"None reported" }}</div>
+            </div>
+        </div>
+
+        <!-- ALLERGIES -->
+        <div id="tab-allergies" class="modal-tab-content">
+            <table class="table" style="background: none;">
+                <thead>
+                    <tr>
+                        <th style="background: none; padding-left: 0;">Allergen</th>
+                        <th style="background: none;">Category</th>
+                        <th style="background: none;">Grade</th>
+                        <th style="background: none; text-align: right; padding-right: 0;">Result</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for test in patient.allergy_tests.all %}
+                    <tr>
+                        <td style="padding-left: 0;"><div class="text-base font-medium">{{ test.name }}</div></td>
+                        <td class="text-base text-secondary">{{ test.category }}</td>
+                        <td>
+                            <div class="d-flex gap-1">
+                                {% for i in "1234"|make_list %}
+                                <div style="width: 8px; height: 8px; border-radius: 50%; background: {% if forloop.counter <= test.grade %}var(--red){% else %}var(--surface2){% endif %};"></div>
+                                {% endfor %}
+                            </div>
+                        </td>
+                        <td style="text-align: right; padding-right: 0;"><span class="badge {% if test.grade > 0 %}badge-red{% else %}badge-green{% endif %}">{{ test.result }}</span></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <!-- PROTOCOLS (Optional - currently same as overview but can be detailed) -->
+        <div id="tab-protocols" class="modal-tab-content">
+             <div class="text-base font-semibold mb-3">Full Protocol Status</div>
+             {% for protocol in patient.protocols.all %}
+             <div class="card p-4 mb-4">
+                 <div class="text-base font-semibold mb-2">{{ protocol.name }}</div>
+                 <div class="text-sm text-secondary mb-4">{{ protocol.description }}</div>
+                 <div class="d-flex flex-column gap-3">
+                     {% for step in protocol.steps %}
+                     <div class="d-flex align-items-start gap-3">
+                         <div class="avatar avatar-sm {% if forloop.counter0 < protocol.current_step %}avatar-accent{% else %}bg-surface2{% endif %}" style="width: 24px; height: 24px; font-size: 10px;">
+                             {% if forloop.counter0 < protocol.current_step %}✓{% else %}{{ forloop.counter }}{% endif %}
+                         </div>
+                         <div class="flex-1">
+                             <div class="text-base {% if forloop.counter0 == protocol.current_step %}font-semibold{% endif %}">{{ step }}</div>
+                         </div>
+                     </div>
+                     {% endfor %}
+                 </div>
+             </div>
+             {% endfor %}
+        </div>
+
+        <!-- VISITS -->
+        <div id="tab-visits" class="modal-tab-content">
+            <div class="d-flex flex-column gap-0">
+                {% for visit in patient.visits.all %}
+                <div class="py-4 border-bottom d-flex gap-4">
+                    <div class="d-flex flex-column align-items-center" style="padding-top: 4px;">
+                        <div style="width: 10px; height: 10px; border-radius: 50%; background: var(--accent); flex-shrink: 0;"></div>
+                        {% if not forloop.last %}<div style="flex: 1; width: 1px; background: var(--border); margin-top: 4px;"></div>{% endif %}
+                    </div>
+                    <div class="flex-1">
+                        <div class="text-xs text-muted mb-1 font-mono uppercase">{{ visit.date }}</div>
+                        <div class="text-base font-semibold mb-1">{{ visit.title }}</div>
+                        <div class="text-base text-secondary" style="line-height: 1.5;">{{ visit.note }}</div>
+                        <div class="d-flex gap-2 mt-2">
+                            {% for tag in visit.tags %}
+                            <span class="badge bg-accent2 text-accent text-xs">{{ tag }}</span>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+  </div>
+</div>
+
+

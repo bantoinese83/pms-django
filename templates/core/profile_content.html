@@ -1,0 +1,145 @@
+<div class="profile-layout">
+    <!-- Profile Sidebar -->
+    <div class="profile-info-card">
+        <div class="profile-header-main">
+            <div class="profile-avatar-wrapper">
+                {% if user.profile.avatar %}
+                    <img src="{{ user.profile.avatar.url }}" alt="Avatar" class="profile-avatar-lg">
+                {% else %}
+                    <div class="profile-avatar-lg-placeholder">{{ user.initials }}</div>
+                {% endif %}
+                <label for="id_avatar" class="avatar-edit-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                </label>
+            </div>
+            <h2>{{ user.get_full_name|default:user.username }}</h2>
+            <div class="profile-badge">{{ user.get_role_display }}</div>
+            <p class="profile-subtext">{{ user.profile.department|default:"Clinical Services" }}</p>
+        </div>
+
+        <div class="profile-stats-mini">
+            <div class="stat-item">
+                <span class="label">Joined</span>
+                <span class="value">{{ user.date_joined|date:"M Y" }}</span>
+            </div>
+            <div class="stat-item">
+                <span class="label">Status</span>
+                <span class="value text-green">Active</span>
+            </div>
+        </div>
+
+        <div class="profile-nav-vertical">
+            <div class="profile-nav-item active">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                Account Details
+            </div>
+            <div class="profile-nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                Security Settings
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Edit Forms -->
+    <div class="profile-edit-content">
+        <form method="post" enctype="multipart/form-data" class="profile-form">
+            {% csrf_token %}
+            
+            <div class="form-section">
+                <div class="section-header">
+                    <h3>Personal Information</h3>
+                    <p>Update your basic account details and clinical identity.</p>
+                </div>
+                
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="form-group">
+                        <label class="form-label">Title</label>
+                        {{ u_form.title }}
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Email Address</label>
+                        {{ u_form.email }}
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">First Name</label>
+                        {{ u_form.first_name }}
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Last Name</label>
+                        {{ u_form.last_name }}
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <div class="section-header">
+                    <h3>Clinical Details</h3>
+                    <p>Information displayed in the medical directory and patient reports.</p>
+                </div>
+                
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="form-group">
+                        <label class="form-label">Specialty</label>
+                        {{ p_form.specialty }}
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Department</label>
+                        {{ p_form.department }}
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Phone Number</label>
+                        {{ p_form.phone_number }}
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Office Location</label>
+                        {{ p_form.office_location }}
+                    </div>
+                </div>
+                <div class="form-group mt-4">
+                    <label class="form-label">Professional Bio</label>
+                    {{ p_form.bio }}
+                </div>
+            </div>
+
+            <div class="form-section">
+                <div class="section-header">
+                    <h3>System Preferences</h3>
+                    <p>Customize your experience within the CareTrack portal.</p>
+                </div>
+                
+                <div class="preferences-list">
+                    <div class="pref-item">
+                        <div class="pref-info">
+                            <div class="pref-title">Dark Mode</div>
+                            <div class="pref-desc">Switch the interface to a low-light color scheme.</div>
+                        </div>
+                        <div class="toggle-switch">
+                            {{ p_form.dark_mode }}
+                        </div>
+                    </div>
+                    <div class="pref-item">
+                        <div class="pref-info">
+                            <div class="pref-title">Email Notifications</div>
+                            <div class="pref-desc">Receive clinical alerts and patient updates via email.</div>
+                        </div>
+                        <div class="toggle-switch">
+                            {{ p_form.email_notifications }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="profile-actions-bottom">
+                <button type="submit" class="btn btn-primary">Save Changes</button>
+                <a href="{% url 'dashboard' %}" class="btn btn-ghost" hx-get="{% url 'dashboard' %}" hx-target="#main-content" hx-push-url="true">Cancel</a>
+            </div>
+            
+            <!-- Hidden file input for avatar handled by label above -->
+            <div style="display:none">
+                {{ p_form.avatar }}
+            </div>
+        </form>
+    </div>
+</div>
+
+

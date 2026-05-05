@@ -1,0 +1,1064 @@
+INFO 2026-05-04 20:56:08,554 autoreload 1840 8332521728 Watching for file changes with StatReloader
+INFO 2026-05-04 20:56:12,519 log 1840 6159904768 "GET / HTTP/1.1" 200 23421
+INFO 2026-05-04 20:56:12,561 log 1840 6159904768 "GET /static/css/style.css HTTP/1.1" 200 310
+WARNING 2026-05-04 20:56:12,871 log 1840 6159904768 Not Found: /favicon.ico
+WARNING 2026-05-04 20:56:12,871 log 1840 6159904768 "GET /favicon.ico HTTP/1.1" 404 3365
+INFO 2026-05-04 20:56:56,158 autoreload 1840 8332521728 /Users/monarchlabsinc./Desktop/Projects/pms-django/patients/models.py changed, reloading.
+INFO 2026-05-04 20:56:56,379 autoreload 1853 8332521728 Watching for file changes with StatReloader
+INFO 2026-05-04 20:57:01,687 log 1853 6137704448 "GET /reporting/ HTTP/1.1" 200 21556
+INFO 2026-05-04 20:57:01,697 log 1853 6137704448 "GET /static/css/style.css HTTP/1.1" 304 0
+INFO 2026-05-04 20:57:03,206 log 1853 6137704448 "GET /patients/ HTTP/1.1" 200 18511
+INFO 2026-05-04 20:57:03,981 log 1853 6137704448 "GET /patients/add/ HTTP/1.1" 200 18616
+INFO 2026-05-04 20:57:05,542 log 1853 6137704448 "GET /patients/?clinic=Downtown HTTP/1.1" 200 15458
+INFO 2026-05-04 20:57:06,433 log 1853 6137704448 "GET /patients/?clinic=East%20End HTTP/1.1" 200 15458
+INFO 2026-05-04 20:57:06,568 autoreload 1853 8332521728 /Users/monarchlabsinc./Desktop/Projects/pms-django/patients/views.py changed, reloading.
+INFO 2026-05-04 20:57:06,724 autoreload 1860 8332521728 Watching for file changes with StatReloader
+INFO 2026-05-04 20:57:07,183 log 1860 6123581440 "GET /patients/?clinic=North%20Side HTTP/1.1" 200 16862
+INFO 2026-05-04 20:57:07,914 log 1860 6123581440 "GET /patients/?clinic=Westfield HTTP/1.1" 200 16857
+INFO 2026-05-04 20:57:08,451 log 1860 6123581440 "GET /patients/?clinic=East%20End HTTP/1.1" 200 15458
+INFO 2026-05-04 20:57:08,993 log 1860 6123581440 "GET /patients/?clinic=Downtown HTTP/1.1" 200 15458
+INFO 2026-05-04 20:57:10,431 log 1860 6123581440 "GET / HTTP/1.1" 200 23421
+INFO 2026-05-04 20:57:12,990 log 1860 6123581440 "GET /patients/add/ HTTP/1.1" 200 18616
+INFO 2026-05-04 20:57:14,854 log 1860 6123581440 "GET / HTTP/1.1" 200 23421
+INFO 2026-05-04 20:57:14,868 autoreload 1860 8332521728 /Users/monarchlabsinc./Desktop/Projects/pms-django/dashboard/views.py changed, reloading.
+INFO 2026-05-04 20:57:15,029 autoreload 1866 8332521728 Watching for file changes with StatReloader
+INFO 2026-05-04 20:58:09,895 log 1866 6132199424 "GET /reporting/ HTTP/1.1" 200 21556
+INFO 2026-05-04 20:58:09,906 log 1866 6132199424 "GET /static/css/style.css HTTP/1.1" 304 0
+ERROR 2026-05-04 20:58:11,273 middleware 1866 6132199424 Exception occurred in /patients/: Template: /Users/monarchlabsinc./Desktop/Projects/pms-django/patients/templates/patients/patient_list.html, 'pms_tags' is not a registered tag library. Must be one of:
+admin_list
+admin_modify
+admin_urls
+auth
+cache
+i18n
+l10n
+log
+static
+tz
+ERROR 2026-05-04 20:58:11,280 middleware 1866 6132199424 Traceback (most recent call last):
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/defaulttags.py", line 1067, in find_library
+    return parser.libraries[name]
+           ~~~~~~~~~~~~~~~~^^^^^^
+KeyError: 'pms_tags'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/core/handlers/base.py", line 221, in _get_response
+    response = response.render()
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/response.py", line 114, in render
+    self.content = self.rendered_content
+                   ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/response.py", line 90, in rendered_content
+    template = self.resolve_template(self.template_name)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/response.py", line 72, in resolve_template
+    return select_template(template, using=self.using)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/loader.py", line 42, in select_template
+    return engine.get_template(template_name)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/backends/django.py", line 79, in get_template
+    return Template(self.engine.get_template(template_name), self)
+                    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/engine.py", line 186, in get_template
+    template, origin = self.find_template(template_name)
+                       ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/engine.py", line 159, in find_template
+    template = loader.get_template(name, skip=skip)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/loaders/cached.py", line 57, in get_template
+    template = super().get_template(template_name, skip)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/loaders/base.py", line 28, in get_template
+    return Template(
+        contents,
+    ...<2 lines>...
+        self.engine,
+    )
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/base.py", line 157, in __init__
+    self.nodelist = self.compile_nodelist()
+                    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/base.py", line 199, in compile_nodelist
+    nodelist = parser.parse()
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/base.py", line 585, in parse
+    raise self.error(token, e)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/base.py", line 583, in parse
+    compiled_result = compile_func(self, token)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/loader_tags.py", line 307, in do_extends
+    nodelist = parser.parse()
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/base.py", line 585, in parse
+    raise self.error(token, e)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/base.py", line 583, in parse
+    compiled_result = compile_func(self, token)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/defaulttags.py", line 1129, in load
+    lib = find_library(parser, name)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/defaulttags.py", line 1069, in find_library
+    raise TemplateSyntaxError(
+    ...<5 lines>...
+    )
+django.template.exceptions.TemplateSyntaxError: Template: /Users/monarchlabsinc./Desktop/Projects/pms-django/patients/templates/patients/patient_list.html, 'pms_tags' is not a registered tag library. Must be one of:
+admin_list
+admin_modify
+admin_urls
+auth
+cache
+i18n
+l10n
+log
+static
+tz
+
+ERROR 2026-05-04 20:58:11,304 log 1866 6132199424 Internal Server Error: /patients/
+Traceback (most recent call last):
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/defaulttags.py", line 1067, in find_library
+    return parser.libraries[name]
+           ~~~~~~~~~~~~~~~~^^^^^^
+KeyError: 'pms_tags'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/core/handlers/base.py", line 221, in _get_response
+    response = response.render()
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/response.py", line 114, in render
+    self.content = self.rendered_content
+                   ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/response.py", line 90, in rendered_content
+    template = self.resolve_template(self.template_name)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/response.py", line 72, in resolve_template
+    return select_template(template, using=self.using)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/loader.py", line 42, in select_template
+    return engine.get_template(template_name)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/backends/django.py", line 79, in get_template
+    return Template(self.engine.get_template(template_name), self)
+                    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/engine.py", line 186, in get_template
+    template, origin = self.find_template(template_name)
+                       ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/engine.py", line 159, in find_template
+    template = loader.get_template(name, skip=skip)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/loaders/cached.py", line 57, in get_template
+    template = super().get_template(template_name, skip)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/loaders/base.py", line 28, in get_template
+    return Template(
+        contents,
+    ...<2 lines>...
+        self.engine,
+    )
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/base.py", line 157, in __init__
+    self.nodelist = self.compile_nodelist()
+                    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/base.py", line 199, in compile_nodelist
+    nodelist = parser.parse()
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/base.py", line 585, in parse
+    raise self.error(token, e)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/base.py", line 583, in parse
+    compiled_result = compile_func(self, token)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/loader_tags.py", line 307, in do_extends
+    nodelist = parser.parse()
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/base.py", line 585, in parse
+    raise self.error(token, e)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/base.py", line 583, in parse
+    compiled_result = compile_func(self, token)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/defaulttags.py", line 1129, in load
+    lib = find_library(parser, name)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/defaulttags.py", line 1069, in find_library
+    raise TemplateSyntaxError(
+    ...<5 lines>...
+    )
+django.template.exceptions.TemplateSyntaxError: Template: /Users/monarchlabsinc./Desktop/Projects/pms-django/patients/templates/patients/patient_list.html, 'pms_tags' is not a registered tag library. Must be one of:
+admin_list
+admin_modify
+admin_urls
+auth
+cache
+i18n
+l10n
+log
+static
+tz
+ERROR 2026-05-04 20:58:11,309 log 1866 6132199424 "GET /patients/ HTTP/1.1" 500 207885
+INFO 2026-05-04 20:58:15,771 log 1866 6132199424 "GET /patients/add/ HTTP/1.1" 200 18616
+ERROR 2026-05-04 20:58:16,967 middleware 1866 6132199424 Exception occurred in /patients/: Template: /Users/monarchlabsinc./Desktop/Projects/pms-django/patients/templates/patients/patient_list.html, 'pms_tags' is not a registered tag library. Must be one of:
+admin_list
+admin_modify
+admin_urls
+auth
+cache
+i18n
+l10n
+log
+static
+tz
+ERROR 2026-05-04 20:58:16,970 middleware 1866 6132199424 Traceback (most recent call last):
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/defaulttags.py", line 1067, in find_library
+    return parser.libraries[name]
+           ~~~~~~~~~~~~~~~~^^^^^^
+KeyError: 'pms_tags'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/core/handlers/base.py", line 221, in _get_response
+    response = response.render()
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/response.py", line 114, in render
+    self.content = self.rendered_content
+                   ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/response.py", line 90, in rendered_content
+    template = self.resolve_template(self.template_name)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/response.py", line 72, in resolve_template
+    return select_template(template, using=self.using)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/loader.py", line 42, in select_template
+    return engine.get_template(template_name)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/backends/django.py", line 79, in get_template
+    return Template(self.engine.get_template(template_name), self)
+                    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/engine.py", line 186, in get_template
+    template, origin = self.find_template(template_name)
+                       ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/engine.py", line 159, in find_template
+    template = loader.get_template(name, skip=skip)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/loaders/cached.py", line 57, in get_template
+    template = super().get_template(template_name, skip)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/loaders/base.py", line 28, in get_template
+    return Template(
+        contents,
+    ...<2 lines>...
+        self.engine,
+    )
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/base.py", line 157, in __init__
+    self.nodelist = self.compile_nodelist()
+                    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/base.py", line 199, in compile_nodelist
+    nodelist = parser.parse()
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/base.py", line 585, in parse
+    raise self.error(token, e)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/base.py", line 583, in parse
+    compiled_result = compile_func(self, token)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/loader_tags.py", line 307, in do_extends
+    nodelist = parser.parse()
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/base.py", line 585, in parse
+    raise self.error(token, e)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/base.py", line 583, in parse
+    compiled_result = compile_func(self, token)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/defaulttags.py", line 1129, in load
+    lib = find_library(parser, name)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/defaulttags.py", line 1069, in find_library
+    raise TemplateSyntaxError(
+    ...<5 lines>...
+    )
+django.template.exceptions.TemplateSyntaxError: Template: /Users/monarchlabsinc./Desktop/Projects/pms-django/patients/templates/patients/patient_list.html, 'pms_tags' is not a registered tag library. Must be one of:
+admin_list
+admin_modify
+admin_urls
+auth
+cache
+i18n
+l10n
+log
+static
+tz
+
+ERROR 2026-05-04 20:58:16,990 log 1866 6132199424 Internal Server Error: /patients/
+Traceback (most recent call last):
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/defaulttags.py", line 1067, in find_library
+    return parser.libraries[name]
+           ~~~~~~~~~~~~~~~~^^^^^^
+KeyError: 'pms_tags'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/core/handlers/base.py", line 221, in _get_response
+    response = response.render()
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/response.py", line 114, in render
+    self.content = self.rendered_content
+                   ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/response.py", line 90, in rendered_content
+    template = self.resolve_template(self.template_name)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/response.py", line 72, in resolve_template
+    return select_template(template, using=self.using)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/loader.py", line 42, in select_template
+    return engine.get_template(template_name)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/backends/django.py", line 79, in get_template
+    return Template(self.engine.get_template(template_name), self)
+                    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/engine.py", line 186, in get_template
+    template, origin = self.find_template(template_name)
+                       ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/engine.py", line 159, in find_template
+    template = loader.get_template(name, skip=skip)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/loaders/cached.py", line 57, in get_template
+    template = super().get_template(template_name, skip)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/loaders/base.py", line 28, in get_template
+    return Template(
+        contents,
+    ...<2 lines>...
+        self.engine,
+    )
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/base.py", line 157, in __init__
+    self.nodelist = self.compile_nodelist()
+                    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/base.py", line 199, in compile_nodelist
+    nodelist = parser.parse()
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/base.py", line 585, in parse
+    raise self.error(token, e)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/base.py", line 583, in parse
+    compiled_result = compile_func(self, token)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/loader_tags.py", line 307, in do_extends
+    nodelist = parser.parse()
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/base.py", line 585, in parse
+    raise self.error(token, e)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/base.py", line 583, in parse
+    compiled_result = compile_func(self, token)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/defaulttags.py", line 1129, in load
+    lib = find_library(parser, name)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/defaulttags.py", line 1069, in find_library
+    raise TemplateSyntaxError(
+    ...<5 lines>...
+    )
+django.template.exceptions.TemplateSyntaxError: Template: /Users/monarchlabsinc./Desktop/Projects/pms-django/patients/templates/patients/patient_list.html, 'pms_tags' is not a registered tag library. Must be one of:
+admin_list
+admin_modify
+admin_urls
+auth
+cache
+i18n
+l10n
+log
+static
+tz
+ERROR 2026-05-04 20:58:16,991 log 1866 6132199424 "GET /patients/ HTTP/1.1" 500 207888
+ERROR 2026-05-04 20:58:19,164 middleware 1866 6132199424 Exception occurred in /patients/: Template: /Users/monarchlabsinc./Desktop/Projects/pms-django/patients/templates/patients/patient_list.html, 'pms_tags' is not a registered tag library. Must be one of:
+admin_list
+admin_modify
+admin_urls
+auth
+cache
+i18n
+l10n
+log
+static
+tz
+ERROR 2026-05-04 20:58:19,167 middleware 1866 6132199424 Traceback (most recent call last):
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/defaulttags.py", line 1067, in find_library
+    return parser.libraries[name]
+           ~~~~~~~~~~~~~~~~^^^^^^
+KeyError: 'pms_tags'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/core/handlers/base.py", line 221, in _get_response
+    response = response.render()
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/response.py", line 114, in render
+    self.content = self.rendered_content
+                   ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/response.py", line 90, in rendered_content
+    template = self.resolve_template(self.template_name)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/response.py", line 72, in resolve_template
+    return select_template(template, using=self.using)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/loader.py", line 42, in select_template
+    return engine.get_template(template_name)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/backends/django.py", line 79, in get_template
+    return Template(self.engine.get_template(template_name), self)
+                    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/engine.py", line 186, in get_template
+    template, origin = self.find_template(template_name)
+                       ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/engine.py", line 159, in find_template
+    template = loader.get_template(name, skip=skip)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/loaders/cached.py", line 57, in get_template
+    template = super().get_template(template_name, skip)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/loaders/base.py", line 28, in get_template
+    return Template(
+        contents,
+    ...<2 lines>...
+        self.engine,
+    )
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/base.py", line 157, in __init__
+    self.nodelist = self.compile_nodelist()
+                    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/base.py", line 199, in compile_nodelist
+    nodelist = parser.parse()
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/base.py", line 585, in parse
+    raise self.error(token, e)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/base.py", line 583, in parse
+    compiled_result = compile_func(self, token)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/loader_tags.py", line 307, in do_extends
+    nodelist = parser.parse()
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/base.py", line 585, in parse
+    raise self.error(token, e)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/base.py", line 583, in parse
+    compiled_result = compile_func(self, token)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/defaulttags.py", line 1129, in load
+    lib = find_library(parser, name)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/defaulttags.py", line 1069, in find_library
+    raise TemplateSyntaxError(
+    ...<5 lines>...
+    )
+django.template.exceptions.TemplateSyntaxError: Template: /Users/monarchlabsinc./Desktop/Projects/pms-django/patients/templates/patients/patient_list.html, 'pms_tags' is not a registered tag library. Must be one of:
+admin_list
+admin_modify
+admin_urls
+auth
+cache
+i18n
+l10n
+log
+static
+tz
+
+ERROR 2026-05-04 20:58:19,187 log 1866 6132199424 Internal Server Error: /patients/
+Traceback (most recent call last):
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/defaulttags.py", line 1067, in find_library
+    return parser.libraries[name]
+           ~~~~~~~~~~~~~~~~^^^^^^
+KeyError: 'pms_tags'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/core/handlers/base.py", line 221, in _get_response
+    response = response.render()
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/response.py", line 114, in render
+    self.content = self.rendered_content
+                   ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/response.py", line 90, in rendered_content
+    template = self.resolve_template(self.template_name)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/response.py", line 72, in resolve_template
+    return select_template(template, using=self.using)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/loader.py", line 42, in select_template
+    return engine.get_template(template_name)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/backends/django.py", line 79, in get_template
+    return Template(self.engine.get_template(template_name), self)
+                    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/engine.py", line 186, in get_template
+    template, origin = self.find_template(template_name)
+                       ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/engine.py", line 159, in find_template
+    template = loader.get_template(name, skip=skip)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/loaders/cached.py", line 57, in get_template
+    template = super().get_template(template_name, skip)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/loaders/base.py", line 28, in get_template
+    return Template(
+        contents,
+    ...<2 lines>...
+        self.engine,
+    )
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/base.py", line 157, in __init__
+    self.nodelist = self.compile_nodelist()
+                    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/base.py", line 199, in compile_nodelist
+    nodelist = parser.parse()
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/base.py", line 585, in parse
+    raise self.error(token, e)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/base.py", line 583, in parse
+    compiled_result = compile_func(self, token)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/loader_tags.py", line 307, in do_extends
+    nodelist = parser.parse()
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/base.py", line 585, in parse
+    raise self.error(token, e)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/base.py", line 583, in parse
+    compiled_result = compile_func(self, token)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/defaulttags.py", line 1129, in load
+    lib = find_library(parser, name)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/defaulttags.py", line 1069, in find_library
+    raise TemplateSyntaxError(
+    ...<5 lines>...
+    )
+django.template.exceptions.TemplateSyntaxError: Template: /Users/monarchlabsinc./Desktop/Projects/pms-django/patients/templates/patients/patient_list.html, 'pms_tags' is not a registered tag library. Must be one of:
+admin_list
+admin_modify
+admin_urls
+auth
+cache
+i18n
+l10n
+log
+static
+tz
+ERROR 2026-05-04 20:58:19,189 log 1866 6132199424 "GET /patients/?clinic=East%20End HTTP/1.1" 500 208296
+INFO 2026-05-04 20:58:21,906 log 1866 6132199424 "GET /patients/add/ HTTP/1.1" 200 18616
+ERROR 2026-05-04 20:58:22,925 middleware 1866 6132199424 Exception occurred in /: Template: /Users/monarchlabsinc./Desktop/Projects/pms-django/dashboard/templates/dashboard/index.html, Invalid filter: 'first_chars'
+ERROR 2026-05-04 20:58:22,927 middleware 1866 6132199424 Traceback (most recent call last):
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/core/handlers/base.py", line 221, in _get_response
+    response = response.render()
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/response.py", line 114, in render
+    self.content = self.rendered_content
+                   ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/response.py", line 90, in rendered_content
+    template = self.resolve_template(self.template_name)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/response.py", line 72, in resolve_template
+    return select_template(template, using=self.using)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/loader.py", line 42, in select_template
+    return engine.get_template(template_name)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/backends/django.py", line 79, in get_template
+    return Template(self.engine.get_template(template_name), self)
+                    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/engine.py", line 186, in get_template
+    template, origin = self.find_template(template_name)
+                       ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/engine.py", line 159, in find_template
+    template = loader.get_template(name, skip=skip)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/loaders/cached.py", line 57, in get_template
+    template = super().get_template(template_name, skip)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/loaders/base.py", line 28, in get_template
+    return Template(
+        contents,
+    ...<2 lines>...
+        self.engine,
+    )
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/base.py", line 157, in __init__
+    self.nodelist = self.compile_nodelist()
+                    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/base.py", line 199, in compile_nodelist
+    nodelist = parser.parse()
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/base.py", line 585, in parse
+    raise self.error(token, e)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/base.py", line 583, in parse
+    compiled_result = compile_func(self, token)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/loader_tags.py", line 307, in do_extends
+    nodelist = parser.parse()
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/base.py", line 585, in parse
+    raise self.error(token, e)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/base.py", line 583, in parse
+    compiled_result = compile_func(self, token)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/loader_tags.py", line 235, in do_block
+    nodelist = parser.parse(("endblock",))
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/base.py", line 585, in parse
+    raise self.error(token, e)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/base.py", line 583, in parse
+    compiled_result = compile_func(self, token)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/defaulttags.py", line 894, in do_for
+    nodelist_loop = parser.parse(
+        (
+    ...<2 lines>...
+        )
+    )
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/base.py", line 556, in parse
+    raise self.error(token, e)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/base.py", line 554, in parse
+    filter_expression = self.compile_filter(token.contents)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/base.py", line 676, in compile_filter
+    return FilterExpression(token, self)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/base.py", line 771, in __init__
+    filter_func = parser.find_filter(filter_name)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/base.py", line 682, in find_filter
+    raise TemplateSyntaxError("Invalid filter: '%s'" % filter_name)
+django.template.exceptions.TemplateSyntaxError: Template: /Users/monarchlabsinc./Desktop/Projects/pms-django/dashboard/templates/dashboard/index.html, Invalid filter: 'first_chars'
+
+ERROR 2026-05-04 20:58:22,949 log 1866 6132199424 Internal Server Error: /
+Traceback (most recent call last):
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/core/handlers/base.py", line 221, in _get_response
+    response = response.render()
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/response.py", line 114, in render
+    self.content = self.rendered_content
+                   ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/response.py", line 90, in rendered_content
+    template = self.resolve_template(self.template_name)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/response.py", line 72, in resolve_template
+    return select_template(template, using=self.using)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/loader.py", line 42, in select_template
+    return engine.get_template(template_name)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/backends/django.py", line 79, in get_template
+    return Template(self.engine.get_template(template_name), self)
+                    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/engine.py", line 186, in get_template
+    template, origin = self.find_template(template_name)
+                       ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/engine.py", line 159, in find_template
+    template = loader.get_template(name, skip=skip)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/loaders/cached.py", line 57, in get_template
+    template = super().get_template(template_name, skip)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/loaders/base.py", line 28, in get_template
+    return Template(
+        contents,
+    ...<2 lines>...
+        self.engine,
+    )
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/base.py", line 157, in __init__
+    self.nodelist = self.compile_nodelist()
+                    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/base.py", line 199, in compile_nodelist
+    nodelist = parser.parse()
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/base.py", line 585, in parse
+    raise self.error(token, e)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/base.py", line 583, in parse
+    compiled_result = compile_func(self, token)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/loader_tags.py", line 307, in do_extends
+    nodelist = parser.parse()
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/base.py", line 585, in parse
+    raise self.error(token, e)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/base.py", line 583, in parse
+    compiled_result = compile_func(self, token)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/loader_tags.py", line 235, in do_block
+    nodelist = parser.parse(("endblock",))
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/base.py", line 585, in parse
+    raise self.error(token, e)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/base.py", line 583, in parse
+    compiled_result = compile_func(self, token)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/defaulttags.py", line 894, in do_for
+    nodelist_loop = parser.parse(
+        (
+    ...<2 lines>...
+        )
+    )
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/base.py", line 556, in parse
+    raise self.error(token, e)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/base.py", line 554, in parse
+    filter_expression = self.compile_filter(token.contents)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/base.py", line 676, in compile_filter
+    return FilterExpression(token, self)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/base.py", line 771, in __init__
+    filter_func = parser.find_filter(filter_name)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/base.py", line 682, in find_filter
+    raise TemplateSyntaxError("Invalid filter: '%s'" % filter_name)
+django.template.exceptions.TemplateSyntaxError: Template: /Users/monarchlabsinc./Desktop/Projects/pms-django/dashboard/templates/dashboard/index.html, Invalid filter: 'first_chars'
+ERROR 2026-05-04 20:58:22,951 log 1866 6132199424 "GET / HTTP/1.1" 500 243582
+INFO 2026-05-04 20:58:41,631 autoreload 2179 8332521728 Watching for file changes with StatReloader
+ERROR 2026-05-04 20:58:44,750 middleware 2179 6195097600 Exception occurred in /: Template: /Users/monarchlabsinc./Desktop/Projects/pms-django/dashboard/templates/dashboard/index.html, Invalid filter: 'first_chars'
+ERROR 2026-05-04 20:58:44,753 middleware 2179 6195097600 Traceback (most recent call last):
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/core/handlers/base.py", line 221, in _get_response
+    response = response.render()
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/response.py", line 114, in render
+    self.content = self.rendered_content
+                   ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/response.py", line 90, in rendered_content
+    template = self.resolve_template(self.template_name)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/response.py", line 72, in resolve_template
+    return select_template(template, using=self.using)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/loader.py", line 42, in select_template
+    return engine.get_template(template_name)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/backends/django.py", line 79, in get_template
+    return Template(self.engine.get_template(template_name), self)
+                    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/engine.py", line 186, in get_template
+    template, origin = self.find_template(template_name)
+                       ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/engine.py", line 159, in find_template
+    template = loader.get_template(name, skip=skip)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/loaders/cached.py", line 57, in get_template
+    template = super().get_template(template_name, skip)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/loaders/base.py", line 28, in get_template
+    return Template(
+        contents,
+    ...<2 lines>...
+        self.engine,
+    )
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/base.py", line 157, in __init__
+    self.nodelist = self.compile_nodelist()
+                    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/base.py", line 199, in compile_nodelist
+    nodelist = parser.parse()
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/base.py", line 585, in parse
+    raise self.error(token, e)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/base.py", line 583, in parse
+    compiled_result = compile_func(self, token)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/loader_tags.py", line 307, in do_extends
+    nodelist = parser.parse()
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/base.py", line 585, in parse
+    raise self.error(token, e)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/base.py", line 583, in parse
+    compiled_result = compile_func(self, token)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/loader_tags.py", line 235, in do_block
+    nodelist = parser.parse(("endblock",))
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/base.py", line 585, in parse
+    raise self.error(token, e)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/base.py", line 583, in parse
+    compiled_result = compile_func(self, token)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/defaulttags.py", line 894, in do_for
+    nodelist_loop = parser.parse(
+        (
+    ...<2 lines>...
+        )
+    )
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/base.py", line 556, in parse
+    raise self.error(token, e)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/base.py", line 554, in parse
+    filter_expression = self.compile_filter(token.contents)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/base.py", line 676, in compile_filter
+    return FilterExpression(token, self)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/base.py", line 771, in __init__
+    filter_func = parser.find_filter(filter_name)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/base.py", line 682, in find_filter
+    raise TemplateSyntaxError("Invalid filter: '%s'" % filter_name)
+django.template.exceptions.TemplateSyntaxError: Template: /Users/monarchlabsinc./Desktop/Projects/pms-django/dashboard/templates/dashboard/index.html, Invalid filter: 'first_chars'
+
+ERROR 2026-05-04 20:58:44,774 log 2179 6195097600 Internal Server Error: /
+Traceback (most recent call last):
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/core/handlers/base.py", line 221, in _get_response
+    response = response.render()
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/response.py", line 114, in render
+    self.content = self.rendered_content
+                   ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/response.py", line 90, in rendered_content
+    template = self.resolve_template(self.template_name)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/response.py", line 72, in resolve_template
+    return select_template(template, using=self.using)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/loader.py", line 42, in select_template
+    return engine.get_template(template_name)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/backends/django.py", line 79, in get_template
+    return Template(self.engine.get_template(template_name), self)
+                    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/engine.py", line 186, in get_template
+    template, origin = self.find_template(template_name)
+                       ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/engine.py", line 159, in find_template
+    template = loader.get_template(name, skip=skip)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/loaders/cached.py", line 57, in get_template
+    template = super().get_template(template_name, skip)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/loaders/base.py", line 28, in get_template
+    return Template(
+        contents,
+    ...<2 lines>...
+        self.engine,
+    )
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/base.py", line 157, in __init__
+    self.nodelist = self.compile_nodelist()
+                    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/base.py", line 199, in compile_nodelist
+    nodelist = parser.parse()
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/base.py", line 585, in parse
+    raise self.error(token, e)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/base.py", line 583, in parse
+    compiled_result = compile_func(self, token)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/loader_tags.py", line 307, in do_extends
+    nodelist = parser.parse()
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/base.py", line 585, in parse
+    raise self.error(token, e)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/base.py", line 583, in parse
+    compiled_result = compile_func(self, token)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/loader_tags.py", line 235, in do_block
+    nodelist = parser.parse(("endblock",))
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/base.py", line 585, in parse
+    raise self.error(token, e)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/base.py", line 583, in parse
+    compiled_result = compile_func(self, token)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/defaulttags.py", line 894, in do_for
+    nodelist_loop = parser.parse(
+        (
+    ...<2 lines>...
+        )
+    )
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/base.py", line 556, in parse
+    raise self.error(token, e)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/base.py", line 554, in parse
+    filter_expression = self.compile_filter(token.contents)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/base.py", line 676, in compile_filter
+    return FilterExpression(token, self)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/base.py", line 771, in __init__
+    filter_func = parser.find_filter(filter_name)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/template/base.py", line 682, in find_filter
+    raise TemplateSyntaxError("Invalid filter: '%s'" % filter_name)
+django.template.exceptions.TemplateSyntaxError: Template: /Users/monarchlabsinc./Desktop/Projects/pms-django/dashboard/templates/dashboard/index.html, Invalid filter: 'first_chars'
+ERROR 2026-05-04 20:58:44,777 log 2179 6195097600 "GET / HTTP/1.1" 500 243905
+INFO 2026-05-04 20:59:12,345 log 2179 6195097600 "GET / HTTP/1.1" 200 23329
+INFO 2026-05-04 20:59:12,362 log 2179 6195097600 "GET /static/css/style.css HTTP/1.1" 304 0
+INFO 2026-05-04 20:59:13,828 log 2179 6195097600 "GET /reporting/ HTTP/1.1" 200 21556
+INFO 2026-05-04 20:59:14,687 log 2179 6195097600 "GET /patients/ HTTP/1.1" 200 18403
+INFO 2026-05-04 20:59:15,236 log 2179 6195097600 "GET /patients/add/ HTTP/1.1" 200 18616
+INFO 2026-05-04 20:59:15,997 log 2179 6195097600 "GET /patients/?clinic=Downtown HTTP/1.1" 200 15458
+INFO 2026-05-04 20:59:16,570 log 2179 6195097600 "GET /patients/?clinic=East%20End HTTP/1.1" 200 15458
+INFO 2026-05-04 20:59:17,000 log 2179 6195097600 "GET /patients/?clinic=North%20Side HTTP/1.1" 200 16808
+INFO 2026-05-04 20:59:17,425 log 2179 6195097600 "GET /patients/?clinic=Westfield HTTP/1.1" 200 16803
+INFO 2026-05-04 20:59:18,247 log 2179 6195097600 "GET / HTTP/1.1" 200 23329
+INFO 2026-05-04 20:59:57,393 autoreload 2553 8332521728 Watching for file changes with StatReloader
+INFO 2026-05-04 21:00:11,913 log 2553 6129561600 "GET /reporting/ HTTP/1.1" 200 21556
+INFO 2026-05-04 21:00:11,922 log 2553 6129561600 "GET /static/css/style.css HTTP/1.1" 304 0
+INFO 2026-05-04 21:00:13,774 log 2553 6129561600 "GET /patients/ HTTP/1.1" 200 18403
+INFO 2026-05-04 21:00:14,494 log 2553 6129561600 "GET /patients/add/ HTTP/1.1" 200 18616
+INFO 2026-05-04 21:00:15,246 log 2553 6129561600 "GET /patients/?clinic=East%20End HTTP/1.1" 200 15458
+INFO 2026-05-04 21:00:16,020 log 2553 6129561600 "GET /patients/?clinic=Downtown HTTP/1.1" 200 15458
+INFO 2026-05-04 21:00:16,934 log 2553 6129561600 "GET /patients/?clinic=North%20Side HTTP/1.1" 200 16808
+INFO 2026-05-04 21:00:17,964 log 2553 6129561600 "GET /patients/?clinic=Downtown HTTP/1.1" 200 15458
+INFO 2026-05-04 21:00:18,734 log 2553 6129561600 "GET /patients/add/ HTTP/1.1" 200 18616
+INFO 2026-05-04 21:00:19,504 log 2553 6129561600 "GET /patients/ HTTP/1.1" 200 18403
+INFO 2026-05-04 21:00:21,933 log 2553 6129561600 "GET / HTTP/1.1" 200 23329
+INFO 2026-05-04 21:00:37,426 log 2553 6129561600 "GET /reporting/ HTTP/1.1" 200 21556
+INFO 2026-05-04 21:00:57,840 log 2553 6129561600 "GET /patients/ HTTP/1.1" 200 18403
+INFO 2026-05-04 21:00:59,211 log 2553 6129561600 "GET /patients/detail/1/ HTTP/1.1" 200 16277
+INFO 2026-05-04 21:01:00,239 log 2553 6129561600 "GET /patients/detail/2/ HTTP/1.1" 200 13302
+INFO 2026-05-04 21:01:01,148 log 2553 6129561600 "GET /patients/detail/1/ HTTP/1.1" 200 16277
+INFO 2026-05-04 21:01:01,377 log 2553 6129561600 "GET /patients/detail/1/ HTTP/1.1" 200 16277
+INFO 2026-05-04 21:01:02,197 log 2553 6129561600 "GET /patients/add/ HTTP/1.1" 200 18616
+INFO 2026-05-04 21:01:05,916 log 2553 6129561600 "GET /reporting/ HTTP/1.1" 200 21556
+INFO 2026-05-04 21:01:05,928 log 2553 6129561600 "GET /static/css/style.css HTTP/1.1" 304 0
+INFO 2026-05-04 21:01:17,865 log 2553 6129561600 "GET /patients/ HTTP/1.1" 200 18403
+INFO 2026-05-04 21:01:18,400 log 2553 6129561600 "GET /patients/add/ HTTP/1.1" 200 18616
+INFO 2026-05-04 21:01:19,216 log 2553 6129561600 "GET /patients/?clinic=Downtown HTTP/1.1" 200 15458
+INFO 2026-05-04 21:01:19,779 log 2553 6129561600 "GET /patients/?clinic=East%20End HTTP/1.1" 200 15458
+INFO 2026-05-04 21:01:20,403 log 2553 6129561600 "GET /patients/?clinic=Westfield HTTP/1.1" 200 16803
+INFO 2026-05-04 21:01:20,766 log 2553 6129561600 "GET /patients/?clinic=Westfield HTTP/1.1" 200 16803
+INFO 2026-05-04 21:01:22,055 log 2553 6129561600 "GET / HTTP/1.1" 200 23329
+INFO 2026-05-04 21:02:10,873 autoreload 4803 8332521728 Watching for file changes with StatReloader
+INFO 2026-05-04 21:02:15,704 log 4803 6205452288 "GET / HTTP/1.1" 200 23329
+INFO 2026-05-04 21:02:15,714 log 4803 6205452288 "GET /static/css/style.css HTTP/1.1" 304 0
+INFO 2026-05-04 21:02:20,433 log 4803 6205452288 "GET /patients/ HTTP/1.1" 200 18403
+INFO 2026-05-04 21:02:21,824 log 4803 6205452288 "GET /patients/detail/2/ HTTP/1.1" 200 13302
+INFO 2026-05-04 21:02:22,464 log 4803 6205452288 "GET /patients/?status=active HTTP/1.1" 200 18453
+INFO 2026-05-04 21:02:23,162 log 4803 6205452288 "GET /patients/?status=all HTTP/1.1" 200 18450
+INFO 2026-05-04 21:02:26,489 log 4803 6205452288 "GET / HTTP/1.1" 200 23329
+INFO 2026-05-04 21:09:19,098 log 4803 6205452288 "GET / HTTP/1.1" 200 14209
+INFO 2026-05-04 21:09:19,113 log 4803 6205452288 "GET /static/css/style.css HTTP/1.1" 200 11685
+INFO 2026-05-04 21:09:20,393 log 4803 6205452288 "GET / HTTP/1.1" 200 14209
+INFO 2026-05-04 21:09:20,844 log 4803 6205452288 "GET /reporting/ HTTP/1.1" 200 14893
+INFO 2026-05-04 21:09:21,740 log 4803 6205452288 "GET /patients/ HTTP/1.1" 200 9660
+INFO 2026-05-04 21:09:23,181 log 4803 6205452288 "GET /patients/add/ HTTP/1.1" 200 11953
+INFO 2026-05-04 21:09:24,077 log 4803 6205452288 "GET /patients/?clinic=Downtown HTTP/1.1" 200 7817
+INFO 2026-05-04 21:09:24,704 log 4803 6205452288 "GET /patients/?clinic=East%20End HTTP/1.1" 200 7817
+INFO 2026-05-04 21:09:25,397 log 4803 6205452288 "GET /patients/?clinic=North%20Side HTTP/1.1" 200 8633
+INFO 2026-05-04 21:09:26,054 log 4803 6205452288 "GET /patients/?clinic=East%20End HTTP/1.1" 200 7817
+INFO 2026-05-04 21:09:26,799 log 4803 6205452288 "GET /patients/?clinic=Downtown HTTP/1.1" 200 7817
+INFO 2026-05-04 21:09:27,692 log 4803 6205452288 "GET /patients/?clinic=Downtown HTTP/1.1" 200 7817
+INFO 2026-05-04 21:09:28,704 log 4803 6205452288 "GET /patients/?clinic=Westfield HTTP/1.1" 200 8628
+INFO 2026-05-04 21:09:29,604 log 4803 6205452288 "GET /patients/?clinic=North%20Side HTTP/1.1" 200 8633
+INFO 2026-05-04 21:09:29,616 log 4803 6205452288 "GET /static/css/style.css HTTP/1.1" 304 0
+INFO 2026-05-04 21:09:30,418 log 4803 6205452288 "GET /patients/?clinic=Downtown HTTP/1.1" 200 7817
+INFO 2026-05-04 21:09:31,198 log 4803 6205452288 "GET /patients/?clinic=Downtown HTTP/1.1" 200 7817
+INFO 2026-05-04 21:09:32,108 log 4803 6205452288 "GET /patients/?clinic=Westfield HTTP/1.1" 200 8628
+INFO 2026-05-04 21:09:33,506 log 4803 6205452288 "GET / HTTP/1.1" 200 14209
+INFO 2026-05-04 21:25:29,481 autoreload 4803 8332521728 /Users/monarchlabsinc./Desktop/Projects/pms-django/patients/views.py changed, reloading.
+INFO 2026-05-04 21:25:29,777 autoreload 6111 8332521728 Watching for file changes with StatReloader
+INFO 2026-05-04 21:25:32,862 autoreload 6111 8332521728 /Users/monarchlabsinc./Desktop/Projects/pms-django/patients/views.py changed, reloading.
+INFO 2026-05-04 21:25:33,011 autoreload 6114 8332521728 Watching for file changes with StatReloader
+INFO 2026-05-04 21:37:31,941 autoreload 6114 8332521728 /Users/monarchlabsinc./Desktop/Projects/pms-django/patients/views.py changed, reloading.
+INFO 2026-05-04 21:37:32,227 autoreload 6472 8332521728 Watching for file changes with StatReloader
+INFO 2026-05-04 21:58:15,089 autoreload 6472 8332521728 /Users/monarchlabsinc./Desktop/Projects/pms-django/dashboard/views.py changed, reloading.
+INFO 2026-05-04 21:58:15,374 autoreload 7090 8332521728 Watching for file changes with StatReloader
+INFO 2026-05-04 21:58:28,622 autoreload 7090 8332521728 /Users/monarchlabsinc./Desktop/Projects/pms-django/dashboard/views.py changed, reloading.
+INFO 2026-05-04 21:58:28,849 autoreload 7100 8332521728 Watching for file changes with StatReloader
+INFO 2026-05-04 22:04:27,804 log 7100 6159626240 "GET / HTTP/1.1" 200 16053
+INFO 2026-05-04 22:04:27,815 log 7100 6159626240 "GET /static/css/style.css HTTP/1.1" 304 0
+INFO 2026-05-04 22:04:39,343 autoreload 7435 8332521728 Watching for file changes with StatReloader
+INFO 2026-05-04 22:04:44,222 log 7435 6199160832 "GET / HTTP/1.1" 200 16053
+INFO 2026-05-04 22:04:45,931 log 7435 6199160832 "GET /patients/?clinic=Westfield HTTP/1.1" 200 2442
+INFO 2026-05-04 22:04:46,372 log 7435 6199160832 "GET /patients/?clinic=North%20Side HTTP/1.1" 200 2447
+INFO 2026-05-04 22:04:46,859 log 7435 6199160832 "GET /patients/?clinic=East%20End HTTP/1.1" 200 1687
+INFO 2026-05-04 22:04:47,550 log 7435 6199160832 "GET /patients/add/ HTTP/1.1" 200 11783
+INFO 2026-05-04 22:04:48,409 log 7435 6199160832 "GET /patients/ HTTP/1.1" 200 3394
+INFO 2026-05-04 22:04:49,818 log 7435 6199160832 "GET / HTTP/1.1" 200 8284
+INFO 2026-05-04 22:05:58,313 log 7435 6199160832 "GET / HTTP/1.1" 200 16053
+INFO 2026-05-04 22:08:57,243 autoreload 7435 8332521728 /Users/monarchlabsinc./Desktop/Projects/pms-django/patients/views.py changed, reloading.
+INFO 2026-05-04 22:08:57,492 autoreload 7525 8332521728 Watching for file changes with StatReloader
+INFO 2026-05-04 22:09:45,578 log 7525 6126350336 "GET / HTTP/1.1" 200 16538
+INFO 2026-05-04 22:09:46,968 log 7525 6126350336 "GET /reporting/ HTTP/1.1" 200 6822
+INFO 2026-05-04 22:09:52,058 log 7525 6126350336 "GET /patients/ HTTP/1.1" 200 3394
+INFO 2026-05-04 22:09:52,936 log 7525 6126350336 "GET /patients/add/ HTTP/1.1" 200 12647
+INFO 2026-05-04 22:09:53,717 log 7525 6126350336 "GET /patients/?clinic=Downtown HTTP/1.1" 200 1687
+INFO 2026-05-04 22:09:54,725 log 7525 6126350336 "GET /patients/?clinic=East%20End HTTP/1.1" 200 1687
+INFO 2026-05-04 22:09:55,453 log 7525 6126350336 "GET /patients/?clinic=Westfield HTTP/1.1" 200 2442
+INFO 2026-05-04 22:09:56,338 log 7525 6126350336 "GET /patients/add/ HTTP/1.1" 200 12647
+INFO 2026-05-04 22:09:57,046 log 7525 6126350336 "GET / HTTP/1.1" 200 8284
+INFO 2026-05-04 22:09:58,293 log 7525 6126350336 "GET /patients/?clinic=Downtown HTTP/1.1" 200 1687
+INFO 2026-05-04 22:09:59,180 log 7525 6126350336 "GET /patients/?clinic=East%20End HTTP/1.1" 200 1687
+INFO 2026-05-04 22:09:59,940 log 7525 6126350336 "GET /patients/?clinic=North%20Side HTTP/1.1" 200 2447
+INFO 2026-05-04 22:10:00,513 log 7525 6126350336 "GET /patients/?clinic=Westfield HTTP/1.1" 200 2442
+INFO 2026-05-04 22:10:01,259 log 7525 6126350336 "GET /patients/?clinic=Downtown HTTP/1.1" 200 1687
+INFO 2026-05-04 22:10:03,499 log 7525 6126350336 "GET / HTTP/1.1" 200 8284
+INFO 2026-05-04 22:10:25,384 autoreload 7525 8332521728 /Users/monarchlabsinc./Desktop/Projects/pms-django/patients/views.py changed, reloading.
+INFO 2026-05-04 22:10:25,693 autoreload 7599 8332521728 Watching for file changes with StatReloader
+INFO 2026-05-04 22:12:11,777 log 7599 6156152832 "GET / HTTP/1.1" 200 16538
+INFO 2026-05-04 22:12:11,790 log 7599 6156152832 "GET /static/css/style.css HTTP/1.1" 200 12525
+INFO 2026-05-04 22:12:14,381 log 7599 6156152832 "GET /reporting/ HTTP/1.1" 200 6822
+INFO 2026-05-04 22:12:15,493 log 7599 6156152832 "GET /patients/ HTTP/1.1" 200 3394
+INFO 2026-05-04 22:12:16,415 log 7599 6156152832 "GET /patients/add/ HTTP/1.1" 200 12647
+INFO 2026-05-04 22:12:19,933 log 7599 6156152832 "GET /patients/ HTTP/1.1" 200 3394
+INFO 2026-05-04 22:12:20,681 log 7599 6156152832 "GET /patients/add/ HTTP/1.1" 200 12647
+INFO 2026-05-04 22:12:22,737 log 7599 6156152832 "GET /patients/add/ HTTP/1.1" 200 12647
+INFO 2026-05-04 22:12:24,023 log 7599 6156152832 "GET /patients/add/ HTTP/1.1" 200 12647
+INFO 2026-05-04 22:12:25,280 log 7599 6156152832 "GET /patients/add/ HTTP/1.1" 200 12647
+INFO 2026-05-04 22:12:25,678 log 7599 6156152832 "GET /patients/ HTTP/1.1" 200 3394
+INFO 2026-05-04 22:12:26,505 log 7599 6156152832 "GET /patients/add/ HTTP/1.1" 200 12647
+INFO 2026-05-04 22:12:27,065 log 7599 6156152832 "GET /patients/ HTTP/1.1" 200 3394
+INFO 2026-05-04 22:12:28,351 log 7599 6156152832 "GET /patients/ HTTP/1.1" 200 11651
+INFO 2026-05-04 22:12:28,364 log 7599 6156152832 "GET /static/css/style.css HTTP/1.1" 304 0
+INFO 2026-05-04 22:12:29,147 log 7599 6156152832 "GET /patients/add/ HTTP/1.1" 200 12647
+INFO 2026-05-04 22:12:30,209 log 7599 6156152832 "GET /patients/add/ HTTP/1.1" 200 12647
+INFO 2026-05-04 22:12:31,347 log 7599 6156152832 "GET /patients/add/ HTTP/1.1" 200 12647
+INFO 2026-05-04 22:12:32,265 log 7599 6156152832 "GET /patients/add/ HTTP/1.1" 200 12647
+INFO 2026-05-04 22:12:32,512 log 7599 6156152832 "GET /patients/add/ HTTP/1.1" 200 12647
+INFO 2026-05-04 22:12:32,914 log 7599 6156152832 "GET /patients/ HTTP/1.1" 200 3394
+INFO 2026-05-04 22:12:33,496 log 7599 6156152832 "GET /patients/add/ HTTP/1.1" 200 12647
+INFO 2026-05-04 22:12:36,776 log 7599 6156152832 "GET /patients/add/ HTTP/1.1" 200 12647
+INFO 2026-05-04 22:12:37,887 log 7599 6156152832 "GET / HTTP/1.1" 200 8284
+INFO 2026-05-04 22:12:39,137 log 7599 6156152832 "GET / HTTP/1.1" 200 8284
+INFO 2026-05-04 22:12:40,034 log 7599 6156152832 "GET /reporting/ HTTP/1.1" 200 6822
+INFO 2026-05-04 22:12:42,045 log 7599 6156152832 "GET /patients/ HTTP/1.1" 200 3394
+INFO 2026-05-04 22:12:43,365 log 7599 6156152832 "GET /patients/add/ HTTP/1.1" 200 12647
+INFO 2026-05-04 22:12:44,639 log 7599 6156152832 "GET /patients/?clinic=Downtown HTTP/1.1" 200 1687
+INFO 2026-05-04 22:12:45,264 log 7599 6156152832 "GET /patients/?clinic=North%20Side HTTP/1.1" 200 2447
+INFO 2026-05-04 22:12:46,747 log 7599 6156152832 "GET /reporting/ HTTP/1.1" 200 6822
+INFO 2026-05-04 22:12:47,223 log 7599 6156152832 "GET / HTTP/1.1" 200 8284
+INFO 2026-05-04 22:12:49,671 log 7599 6156152832 "GET /patients/add/ HTTP/1.1" 200 12647
+INFO 2026-05-04 22:12:49,680 log 7599 6156152832 "GET /static/css/style.css HTTP/1.1" 304 0
+INFO 2026-05-04 22:12:55,718 log 7599 6156152832 "GET / HTTP/1.1" 200 8284
+INFO 2026-05-05 09:51:11,896 autoreload 20288 8332521728 Watching for file changes with StatReloader
+INFO 2026-05-05 09:51:21,763 log 20288 6135214080 "GET / HTTP/1.1" 302 0
+INFO 2026-05-05 09:51:21,770 log 20288 6135214080 "GET /login/?next=/ HTTP/1.1" 200 6911
+INFO 2026-05-05 09:51:21,787 log 20288 6135214080 "GET /static/css/style.css HTTP/1.1" 200 13097
+INFO 2026-05-05 09:51:41,953 log 20288 6135214080 "POST /login/?next=/ HTTP/1.1" 302 0
+INFO 2026-05-05 09:51:41,962 log 20288 6135214080 "GET / HTTP/1.1" 200 17121
+INFO 2026-05-05 09:52:58,326 autoreload 20288 8332521728 /Users/monarchlabsinc./Desktop/Projects/pms-django/core/models.py changed, reloading.
+INFO 2026-05-05 09:52:58,576 autoreload 20348 8332521728 Watching for file changes with StatReloader
+INFO 2026-05-05 09:53:17,908 autoreload 20348 8332521728 /Users/monarchlabsinc./Desktop/Projects/pms-django/core/views.py changed, reloading.
+INFO 2026-05-05 09:53:18,065 autoreload 20362 8332521728 Watching for file changes with StatReloader
+INFO 2026-05-05 09:53:29,235 autoreload 20362 8332521728 /Users/monarchlabsinc./Desktop/Projects/pms-django/core/urls.py changed, reloading.
+INFO 2026-05-05 09:53:29,397 autoreload 20379 8332521728 Watching for file changes with StatReloader
+INFO 2026-05-05 09:55:13,603 log 20379 6167670784 "GET / HTTP/1.1" 200 17391
+INFO 2026-05-05 09:55:13,623 log 20379 6167670784 "GET /static/css/style.css HTTP/1.1" 200 13481
+ERROR 2026-05-05 09:55:14,870 middleware 20379 6167670784 Exception occurred in /test-error/profile/: User has no profile.
+ERROR 2026-05-05 09:55:14,873 middleware 20379 6167670784 Traceback (most recent call last):
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/core/handlers/base.py", line 198, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/contrib/auth/decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+  File "/Users/monarchlabsinc./Desktop/Projects/pms-django/core/views.py", line 30, in profile_view
+    p_form = ProfileUpdateForm(instance=request.user.profile)
+                                        ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/utils/functional.py", line 253, in inner
+    return func(_wrapped, *args)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/db/models/fields/related_descriptors.py", line 520, in __get__
+    raise self.RelatedObjectDoesNotExist(
+    ...<2 lines>...
+    )
+core.models.User.profile.RelatedObjectDoesNotExist: User has no profile.
+
+ERROR 2026-05-05 09:55:14,887 log 20379 6167670784 Internal Server Error: /test-error/profile/
+Traceback (most recent call last):
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/core/handlers/base.py", line 198, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/contrib/auth/decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+  File "/Users/monarchlabsinc./Desktop/Projects/pms-django/core/views.py", line 30, in profile_view
+    p_form = ProfileUpdateForm(instance=request.user.profile)
+                                        ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/utils/functional.py", line 253, in inner
+    return func(_wrapped, *args)
+  File "/Users/monarchlabsinc./miniconda/lib/python3.13/site-packages/django/db/models/fields/related_descriptors.py", line 520, in __get__
+    raise self.RelatedObjectDoesNotExist(
+    ...<2 lines>...
+    )
+core.models.User.profile.RelatedObjectDoesNotExist: User has no profile.
+ERROR 2026-05-05 09:55:14,888 log 20379 6167670784 "GET /test-error/profile/ HTTP/1.1" 500 84533
+INFO 2026-05-05 09:55:37,047 autoreload 20379 8332521728 /Users/monarchlabsinc./Desktop/Projects/pms-django/core/views.py changed, reloading.
+INFO 2026-05-05 09:55:37,226 autoreload 20405 8332521728 Watching for file changes with StatReloader
+INFO 2026-05-05 09:55:40,323 autoreload 20405 8332521728 /Users/monarchlabsinc./Desktop/Projects/pms-django/core/forms.py changed, reloading.
+INFO 2026-05-05 09:55:40,479 autoreload 20412 8332521728 Watching for file changes with StatReloader
+INFO 2026-05-05 09:55:44,912 log 20412 6200930304 "GET /test-error/profile/ HTTP/1.1" 200 21658
+INFO 2026-05-05 09:55:44,923 log 20412 6200930304 "GET /static/css/style.css HTTP/1.1" 304 0
+INFO 2026-05-05 09:55:46,634 autoreload 20412 8332521728 /Users/monarchlabsinc./Desktop/Projects/pms-django/core/models.py changed, reloading.
+INFO 2026-05-05 09:55:46,798 autoreload 20418 8332521728 Watching for file changes with StatReloader
+INFO 2026-05-05 09:55:49,896 autoreload 20418 8332521728 /Users/monarchlabsinc./Desktop/Projects/pms-django/core/models.py changed, reloading.
+INFO 2026-05-05 09:55:50,072 autoreload 20421 8332521728 Watching for file changes with StatReloader
+INFO 2026-05-05 09:56:53,119 log 20421 6122385408 "GET /patients/?clinic=North%20Side HTTP/1.1" 200 2447
+INFO 2026-05-05 09:56:53,723 log 20421 6122385408 "GET /patients/?clinic=East%20End HTTP/1.1" 200 1687
+INFO 2026-05-05 09:56:54,636 log 20421 6122385408 "GET /patients/?clinic=North%20Side HTTP/1.1" 200 2447
+INFO 2026-05-05 09:56:55,475 log 20421 6122385408 "GET /patients/detail/1/ HTTP/1.1" 200 14493
+INFO 2026-05-05 09:57:10,170 log 20421 6122385408 "GET / HTTP/1.1" 200 8284
+INFO 2026-05-05 09:57:12,674 log 20421 6122385408 "GET /reporting/ HTTP/1.1" 200 6822
+INFO 2026-05-05 09:57:16,759 log 20421 6122385408 "GET /patients/ HTTP/1.1" 200 3394
+INFO 2026-05-05 09:57:18,826 log 20421 6122385408 "GET /patients/add/ HTTP/1.1" 200 13500
+INFO 2026-05-05 09:57:21,157 log 20421 6122385408 "GET /patients/ HTTP/1.1" 200 3394
+INFO 2026-05-05 09:57:21,964 log 20421 6122385408 "GET /patients/add/ HTTP/1.1" 200 13500
+INFO 2026-05-05 09:58:24,075 autoreload 20421 8332521728 /Users/monarchlabsinc./Desktop/Projects/pms-django/patients/views.py changed, reloading.
+INFO 2026-05-05 09:58:24,317 autoreload 20475 8332521728 Watching for file changes with StatReloader
+INFO 2026-05-05 09:58:34,710 log 20475 6159216640 "GET /patients/add/ HTTP/1.1" 200 13607
+INFO 2026-05-05 09:58:34,721 log 20475 6159216640 "GET /static/css/style.css HTTP/1.1" 304 0
+INFO 2026-05-05 10:05:28,761 log 20475 6176043008 "GET /patients/add/ HTTP/1.1" 200 12338
+INFO 2026-05-05 10:05:28,771 log 20475 6159216640 "GET /static/css/style.css HTTP/1.1" 304 0
+INFO 2026-05-05 10:05:28,773 log 20475 6176043008 "GET /static/js/main.js HTTP/1.1" 200 1897
+INFO 2026-05-05 10:05:29,596 log 20475 6176043008 "GET /patients/add/ HTTP/1.1" 200 12338
+INFO 2026-05-05 10:06:14,163 log 20475 6176043008 "GET /patients/add/ HTTP/1.1" 200 12338
+INFO 2026-05-05 10:06:14,172 log 20475 6176043008 "GET /static/js/main.js HTTP/1.1" 304 0
+INFO 2026-05-05 10:06:16,251 log 20475 6176043008 "GET /patients/?clinic=Westfield HTTP/1.1" 200 2442
+INFO 2026-05-05 10:06:17,367 log 20475 6176043008 "GET /patients/?clinic=North%20Side HTTP/1.1" 200 2447
+INFO 2026-05-05 10:06:18,431 log 20475 6176043008 "GET /patients/add/ HTTP/1.1" 200 4456
+INFO 2026-05-05 10:06:19,146 log 20475 6176043008 "GET /patients/ HTTP/1.1" 200 3394
+INFO 2026-05-05 10:06:20,723 log 20475 6176043008 "GET / HTTP/1.1" 200 7367
+INFO 2026-05-05 10:06:21,618 log 20475 6176043008 "GET /reporting/ HTTP/1.1" 200 5152
+INFO 2026-05-05 10:06:24,696 log 20475 6176043008 "GET / HTTP/1.1" 200 7367
+INFO 2026-05-05 10:06:46,660 log 20475 6176043008 "GET /test-error/profile/ HTTP/1.1" 200 15554
+INFO 2026-05-05 10:06:46,672 log 20475 6192869376 "GET /static/css/style.css HTTP/1.1" 304 0
+INFO 2026-05-05 10:06:46,673 log 20475 6176043008 "GET /static/css/profile.css HTTP/1.1" 200 4087
+INFO 2026-05-05 10:06:46,673 log 20475 6159216640 "GET /static/js/main.js HTTP/1.1" 304 0
+INFO 2026-05-05 10:07:06,715 log 20475 6159216640 "GET / HTTP/1.1" 200 7367
+INFO 2026-05-05 10:07:09,357 log 20475 6159216640 "GET /reporting/ HTTP/1.1" 200 5152
+INFO 2026-05-05 10:07:10,433 log 20475 6159216640 "GET / HTTP/1.1" 200 7367
+INFO 2026-05-05 10:07:11,318 log 20475 6159216640 "GET /reporting/ HTTP/1.1" 200 5152
+INFO 2026-05-05 10:07:11,924 log 20475 6159216640 "GET /patients/ HTTP/1.1" 200 3394
+INFO 2026-05-05 10:07:13,553 log 20475 6159216640 "GET /patients/add/ HTTP/1.1" 200 4456
+INFO 2026-05-05 10:07:16,243 log 20475 6159216640 "GET /patients/ HTTP/1.1" 200 3394
+INFO 2026-05-05 10:07:17,837 log 20475 6159216640 "GET /reporting/ HTTP/1.1" 200 5152
+INFO 2026-05-05 10:07:29,284 log 20475 6159216640 "GET /reporting/ HTTP/1.1" 200 13043
+INFO 2026-05-05 10:07:29,297 log 20475 6159216640 "GET /static/js/main.js HTTP/1.1" 304 0
+INFO 2026-05-05 10:07:29,298 log 20475 6192869376 "GET /static/js/charts.js HTTP/1.1" 200 3177
+INFO 2026-05-05 10:14:16,738 log 20475 6159216640 "GET /reporting/ HTTP/1.1" 200 13043
+INFO 2026-05-05 10:14:16,749 log 20475 6159216640 "GET /static/js/charts.js HTTP/1.1" 304 0
+INFO 2026-05-05 10:14:16,749 log 20475 6176043008 "GET /static/js/main.js HTTP/1.1" 200 2575
+INFO 2026-05-05 10:14:16,749 log 20475 6192869376 "GET /static/css/style.css HTTP/1.1" 200 13718
+INFO 2026-05-05 10:14:22,006 log 20475 6192869376 "GET / HTTP/1.1" 200 7367
+INFO 2026-05-05 10:14:24,032 log 20475 6192869376 "GET /reporting/ HTTP/1.1" 200 5152
+INFO 2026-05-05 10:14:25,261 log 20475 6192869376 "GET /patients/ HTTP/1.1" 200 4174
+INFO 2026-05-05 10:14:26,342 log 20475 6192869376 "GET /patients/add/ HTTP/1.1" 200 4456
+INFO 2026-05-05 10:14:27,711 log 20475 6192869376 "GET / HTTP/1.1" 200 7367
+INFO 2026-05-05 10:18:24,598 log 20475 6192869376 "GET / HTTP/1.1" 200 15251
+INFO 2026-05-05 10:18:24,609 log 20475 6176043008 "GET /static/js/charts.js HTTP/1.1" 304 0
+INFO 2026-05-05 10:18:24,610 log 20475 6159216640 "GET /static/css/style.css HTTP/1.1" 304 0
+INFO 2026-05-05 10:18:24,610 log 20475 6192869376 "GET /static/js/main.js HTTP/1.1" 200 3385
+INFO 2026-05-05 10:18:25,239 log 20475 6192869376 "GET / HTTP/1.1" 200 15251
+INFO 2026-05-05 10:18:25,978 log 20475 6192869376 "GET /reporting/ HTTP/1.1" 200 5152
+INFO 2026-05-05 10:18:27,274 log 20475 6192869376 "GET /patients/add/ HTTP/1.1" 200 4456
+INFO 2026-05-05 10:18:28,029 log 20475 6192869376 "GET /patients/ HTTP/1.1" 200 4174
+INFO 2026-05-05 10:18:29,642 log 20475 6192869376 "GET /patients/?clinic=Downtown HTTP/1.1" 200 4222
+INFO 2026-05-05 10:18:30,205 log 20475 6192869376 "GET /patients/?clinic=East%20End HTTP/1.1" 200 4222
+INFO 2026-05-05 10:18:30,687 log 20475 6192869376 "GET /patients/?clinic=North%20Side HTTP/1.1" 200 3629
+INFO 2026-05-05 10:18:31,574 log 20475 6192869376 "GET /patients/?clinic=Westfield HTTP/1.1" 200 3616
+INFO 2026-05-05 10:18:32,958 log 20475 6192869376 "GET /patients/?clinic=Downtown HTTP/1.1" 200 4222
+INFO 2026-05-05 10:18:34,021 log 20475 6192869376 "GET / HTTP/1.1" 200 7367
+INFO 2026-05-05 10:18:36,152 log 20475 6192869376 "GET /reporting/ HTTP/1.1" 200 5152
+INFO 2026-05-05 10:18:38,036 log 20475 6192869376 "GET / HTTP/1.1" 200 7367
+INFO 2026-05-05 10:18:45,006 log 20475 6192869376 "GET /test-error/profile/ HTTP/1.1" 200 15554
+INFO 2026-05-05 10:18:45,020 log 20475 6192869376 "GET /static/js/main.js HTTP/1.1" 304 0
+INFO 2026-05-05 10:18:45,020 log 20475 6159216640 "GET /static/css/profile.css HTTP/1.1" 304 0
+INFO 2026-05-05 10:18:46,066 log 20475 6159216640 "GET /test-error/profile/ HTTP/1.1" 200 15554
+INFO 2026-05-05 10:18:48,106 log 20475 6159216640 "GET / HTTP/1.1" 200 7367
+INFO 2026-05-05 13:46:48,015 autoreload 22542 8332521728 Watching for file changes with StatReloader
+INFO 2026-05-05 13:46:52,612 log 22542 6169456640 "GET / HTTP/1.1" 200 15359
+INFO 2026-05-05 13:46:52,622 log 22542 6203109376 "GET /static/js/main.js HTTP/1.1" 304 0
+INFO 2026-05-05 13:46:52,622 log 22542 6186283008 "GET /static/js/charts.js HTTP/1.1" 304 0
+INFO 2026-05-05 13:46:52,623 log 22542 6169456640 "GET /static/css/style.css HTTP/1.1" 304 0
+INFO 2026-05-05 13:57:23,378 log 22542 6186283008 "GET / HTTP/1.1" 200 15791
+INFO 2026-05-05 13:57:25,451 log 22542 6186283008 "GET /reporting/ HTTP/1.1" 200 5152
+INFO 2026-05-05 13:57:27,997 log 22542 6186283008 "GET / HTTP/1.1" 200 7425
+INFO 2026-05-05 13:59:35,283 log 22542 6186283008 "GET / HTTP/1.1" 200 15798
+INFO 2026-05-05 14:10:29,015 log 22542 6169456640 "GET /reporting/ HTTP/1.1" 200 5152
+INFO 2026-05-05 14:10:29,146 log 22542 6169456640 "GET /reporting/ HTTP/1.1" 200 5152
+INFO 2026-05-05 14:10:34,931 log 22542 6169456640 "GET / HTTP/1.1" 200 7433
+INFO 2026-05-05 14:10:36,927 log 22542 6169456640 "GET /patients/?clinic=Westfield HTTP/1.1" 200 3618
+INFO 2026-05-05 14:10:37,627 log 22542 6169456640 "GET /patients/?clinic=North%20Side HTTP/1.1" 200 3631
+INFO 2026-05-05 14:10:38,648 log 22542 6169456640 "GET /patients/detail/1/ HTTP/1.1" 200 14128
+INFO 2026-05-05 14:11:33,512 log 22542 6169456640 "GET / HTTP/1.1" 200 15798
+INFO 2026-05-05 14:11:33,525 log 22542 6203109376 "GET /static/js/charts.js HTTP/1.1" 304 0
+INFO 2026-05-05 14:11:33,529 log 22542 6169456640 "GET /static/js/main.js HTTP/1.1" 200 4758
+INFO 2026-05-05 14:11:33,529 log 22542 6186283008 "GET /static/css/style.css HTTP/1.1" 200 17480
+INFO 2026-05-05 14:11:36,776 log 22542 6186283008 "GET /patients/add/ HTTP/1.1" 200 12865
+INFO 2026-05-05 14:11:43,512 log 22542 6186283008 "GET / HTTP/1.1" 200 7433

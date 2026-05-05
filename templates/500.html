@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block page_title %}500 - Server Error{% endblock %}
+{% block content %}
+<div class="d-flex flex-column align-items-center justify-center text-center" style="padding: 100px 20px;">
+    <div class="text-red font-semibold mb-4" style="font-size: 64px;">500</div>
+    <div class="text-xl font-medium text-base mb-3">Something went wrong</div>
+    <div class="text-base text-secondary mb-6">An internal server error occurred. Our team has been notified.</div>
+    <a href="{% url 'dashboard' %}" class="btn btn-primary">Back to Dashboard</a>
+</div>
+{% endblock %}

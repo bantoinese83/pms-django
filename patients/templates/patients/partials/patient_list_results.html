@@ -1,0 +1,64 @@
+{% load pms_tags %}
+<div class="table-container">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Patient</th>
+                <th>Clinic</th>
+                <th>Age</th>
+                <th>Condition</th>
+                <th>Status</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for patient in patients %}
+            <tr onclick="openPatient('{{ patient.id }}')" class="clickable">
+                <td>
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="avatar">
+                            {{ patient.full_name|first_chars }}
+                        </div>
+                        <div class="text-base font-medium">{{ patient.full_name }}</div>
+                    </div>
+                </td>
+                <td class="text-base text-secondary">{{ patient.clinic.name }}</td>
+                <td class="text-base text-secondary">{{ patient.age }}</td>
+                <td class="text-base text-secondary">{{ patient.condition }}</td>
+                <td>
+                    {% status_badge patient.status %}
+                </td>
+                <td style="text-align: right;">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--text3)" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6" class="p-6">
+                    <div class="empty-state">
+                        <div class="empty-state-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        </div>
+                        <h3>No patients found</h3>
+                        <p>We couldn't find any patients matching your current filters or search query. Try clearing filters or registering a new patient.</p>
+                        <div class="d-flex justify-center gap-3">
+                            {% if request.GET.status or request.GET.clinic or request.GET.search %}
+                            <a href="{% url 'patient_list' %}" 
+                               class="btn btn-ghost"
+                               hx-get="{% url 'patient_list' %}"
+                               hx-target="#main-content"
+                               hx-push-url="true">Clear all filters</a>
+                            {% endif %}
+                            <a href="{% url 'patient_add' %}" 
+                               class="btn btn-primary"
+                               hx-get="{% url 'patient_add' %}"
+                               hx-target="#main-content"
+                               hx-push-url="true">Register New Patient</a>
+                        </div>
+                    </div>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>

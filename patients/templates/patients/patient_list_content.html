@@ -1,0 +1,63 @@
+{% load pms_tags %}
+<div class="d-flex align-items-center gap-3 mb-6 flex-wrap">
+    <div class="d-flex gap-2">
+        <a href="{% url 'patient_list' %}?status=all{% if request.GET.clinic %}&clinic={{ request.GET.clinic }}{% endif %}" 
+           class="btn {% if request.GET.status == 'all' or not request.GET.status %}btn-primary{% else %}btn-ghost{% endif %} btn-sm btn-pill"
+           hx-get="{% url 'patient_list' %}?status=all{% if request.GET.clinic %}&clinic={{ request.GET.clinic }}{% endif %}"
+           hx-target="#main-content"
+           hx-push-url="true">All Patients</a>
+        
+        <a href="{% url 'patient_list' %}?status=active{% if request.GET.clinic %}&clinic={{ request.GET.clinic }}{% endif %}" 
+           class="btn {% if request.GET.status == 'active' %}btn-primary{% else %}btn-ghost{% endif %} btn-sm btn-pill"
+           hx-get="{% url 'patient_list' %}?status=active{% if request.GET.clinic %}&clinic={{ request.GET.clinic }}{% endif %}"
+           hx-target="#main-content"
+           hx-push-url="true">Active</a>
+        
+        <a href="{% url 'patient_list' %}?status=inactive{% if request.GET.clinic %}&clinic={{ request.GET.clinic }}{% endif %}" 
+           class="btn {% if request.GET.status == 'inactive' %}btn-primary{% else %}btn-ghost{% endif %} btn-sm btn-pill"
+           hx-get="{% url 'patient_list' %}?status=inactive{% if request.GET.clinic %}&clinic={{ request.GET.clinic }}{% endif %}"
+           hx-target="#main-content"
+           hx-push-url="true">Inactive</a>
+        
+        <a href="{% url 'patient_list' %}?status=new{% if request.GET.clinic %}&clinic={{ request.GET.clinic }}{% endif %}" 
+           class="btn {% if request.GET.status == 'new' %}btn-primary{% else %}btn-ghost{% endif %} btn-sm btn-pill"
+           hx-get="{% url 'patient_list' %}?status=new{% if request.GET.clinic %}&clinic={{ request.GET.clinic }}{% endif %}"
+           hx-target="#main-content"
+           hx-push-url="true">New</a>
+    </div>
+
+    <div class="ms-auto d-flex gap-3 align-items-center" style="margin-left: auto;">
+        {% if request.GET.status or request.GET.clinic or request.GET.search %}
+        <a href="{% url 'patient_list' %}" 
+           class="text-sm text-accent font-medium" 
+           style="text-decoration: underline;"
+           hx-get="{% url 'patient_list' %}"
+           hx-target="#main-content"
+           hx-push-url="true">Clear all filters</a>
+        {% endif %}
+
+        <form method="get" id="filter-form">
+            <select name="clinic" class="btn btn-ghost btn-sm" 
+                    hx-get="{% url 'patient_list' %}"
+                    hx-target="#main-content"
+                    hx-push-url="true"
+                    hx-trigger="change">
+                <option value="">All Clinics</option>
+                {% for clinic in all_clinics %}
+                <option value="{{ clinic.name }}" {% if request.GET.clinic == clinic.name %}selected{% endif %}>{{ clinic.name }}</option>
+                {% endfor %}
+            </select>
+            {% if request.GET.status %}<input type="hidden" name="status" value="{{ request.GET.status }}">{% endif %}
+        </form>
+    </div>
+</div>
+
+{% if request.GET.search %}
+<div class="mb-4 text-sm text-secondary">
+    Showing results for "<span class="text-accent font-semibold">{{ request.GET.search }}</span>"
+</div>
+{% endif %}
+
+<div class="card" id="patient-list-container">
+    {% include "patients/partials/patient_list_results.html" %}
+</div>

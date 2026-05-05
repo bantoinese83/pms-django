@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}User Profile | CareTrack{% endblock %}
+{% block page_title %}User Profile{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/profile.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="profile-page-wrapper fade-in">
+    {% include "core/profile_content.html" %}
+</div>
+{% endblock %}

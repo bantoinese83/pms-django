@@ -1,0 +1,22 @@
+[tool.ruff]
+line-length = 100
+exclude = ["venv", ".venv", "*/migrations/*", "__pycache__"]
+
+[tool.ruff.lint]
+# Enable pycodestyle (E), Pyflakes (F), and Isort (I)
+select = ["E", "F", "I", "N", "W", "UP", "DJ"]
+ignore = ["E501"] # Ignore long lines (formatter will handle most)
+
+[tool.ruff.lint.isort]
+combine-as-imports = true
+known-first-party = ["config", "core", "clinics", "patients", "dashboard"]
+
+[tool.ruff.lint.per-file-ignores]
+"seed_db.py" = ["E402"]
+"seed_users.py" = ["E402"]
+
+[tool.ruff.format]
+quote-style = "single"
+indent-style = "space"
+skip-magic-trailing-comma = false
+line-ending = "auto"
